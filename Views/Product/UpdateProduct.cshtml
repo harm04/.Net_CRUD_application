@@ -1,0 +1,36 @@
+﻿@model AdminDashboardUi.Models.Products
+
+
+@{
+    ViewData["Title"] = "Update Product";
+
+}
+
+<div class="text-center">
+    <h1 class="display-4">Update Product</h1>
+
+</div>
+
+<form asp-controller="Product" asp-action="UpdateProductItem" method="post">
+    <div class="mb-3">
+        <label for="productname" class="form-label">ProductName</label>
+        <input type="text" value="@Model.ProductName" name="productname" class="form-control" id="productname" placeholder="Enter your productname" required>
+        <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <input type="text" value="@Model.Description" name="description" class="form-control" id="description" placeholder="Enter description" required>
+        </div>
+    </div>
+    <div class="mb-3">
+        <label for="price" class="form-label">Price</label>
+        <input type="text" value="@Model.Price" name="price" class="form-control" id="price" placeholder="Enter price" required>
+    </div>
+
+
+    <div class="mb-3">
+        <label for="color" class="form-label">Color</label>
+        <input type="text" value="@Model.Color" name="color" class="form-control" id="color" placeholder="Enter color" required>
+
+    </div>
+    <input type="hidden" name="productid" value="@Model.ProductId" />
+    <button type="submit" class="btn btn-primary">Update</button>
+</form>
